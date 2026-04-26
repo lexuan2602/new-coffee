@@ -1,7 +1,16 @@
+import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+
+@Entity() // sql table === 'coffee'
 export class Coffee {
-  // The `!` is the non-null assertion operator,
-  // which tells TypeScript that these properties will be
-  // initialized later and should not be considered `null` or `undefined`.
+  @PrimaryGeneratedColumn()
   id!: number;
+
+  @Column()
   name!: string;
+
+  @Column()
+  brand!: string;
+
+  @Column('json', { nullable: true })
+  flavors!: string[];
 }

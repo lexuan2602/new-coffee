@@ -9,11 +9,11 @@ import { CoffeesModule } from './coffees/coffees.module';
     CoffeesModule,
     TypeOrmModule.forRoot({
       type: 'postgres', // type of our database
-      host: 'localhost', // database host
-      port: 5432, // database host
-      username: 'postgres', // username
-      password: 'pass123', // user password
-      database: 'postgres', // name of our database,
+      host: process.env.DB_HOST || 'localhost', // database host
+      port: process.env.DB_PORT ? parseInt(process.env.DB_PORT) : 5432, // database port
+      username: process.env.DB_USER || 'postgres', // username
+      password: process.env.DB_PASSWORD || 'pass123', // user password
+      database: process.env.DB_NAME || 'postgres', // name of our database,
       autoLoadEntities: true, // models will be loaded automatically
       synchronize: true, // your entities will be synced with the database(recommended: disable in prod)
       logging: true, // log all queries

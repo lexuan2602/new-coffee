@@ -13,6 +13,7 @@ import { UpdateCoffeeDto } from './dto/update-coffee.dto';
 
 @Controller('coffees')
 export class CoffeesController {
+
   constructor(private readonly coffeesService: CoffeesService) {}
 
   @Get()
@@ -29,6 +30,11 @@ export class CoffeesController {
   @Post()
   create(@Body() createCoffeeDto: CreateCoffeeDto) {
     return this.coffeesService.create(createCoffeeDto);
+  }
+
+  @Post('signature')
+  createSignatureCoffee() {
+    return this.coffeesService.createSignatureCoffee();
   }
 
   @Put(':id')

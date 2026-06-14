@@ -4,12 +4,15 @@ import { Repository } from 'typeorm';
 import { CreateCoffeeDto } from './dto/create-coffee.dto';
 import { UpdateCoffeeDto } from './dto/update-coffee.dto';
 import { Coffee } from './entities/coffees.entity';
+import { CoffeesBuilder } from './builder/coffees.builder';
+import { ConfigService } from 'src/config.service';
 
 @Injectable()
 export class CoffeesService {
   constructor(
     @InjectRepository(Coffee)
     private readonly coffeeRepository: Repository<Coffee>,
+    private configService: ConfigService,
   ) {}
 
   findAll() {
@@ -26,6 +29,14 @@ export class CoffeesService {
 
   create(createCoffeeDto: CreateCoffeeDto) {
     const coffee = this.coffeeRepository.create(createCoffeeDto);
+    return this.coffeeRepository.save(coffee);
+  }
+
+  createSignatureCoffee() {
+    const coffee = new CoffeesBuilder()
+      .setName('Signature Coffee')
+      .setFlavors(['chocolate', 'vanilla'])
+      .build();
     return this.coffeeRepository.save(coffee);
   }
 

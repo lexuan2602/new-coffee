@@ -6,6 +6,8 @@ import { ConfigModule } from '@nestjs/config';
 import { CoffeesModule } from './coffees/coffees.module';
 import { AuthModule } from './auth/auth.module';
 import { UsersModule } from './users/users.module';
+import { ConfigDemoModule } from './config.module';
+import { NotificationsModule } from './notifications/notifications.module';
 
 @Module({
   imports: [
@@ -13,6 +15,7 @@ import { UsersModule } from './users/users.module';
       isGlobal: true, // Make ConfigModule available globally
     }),
     CoffeesModule,
+    ConfigDemoModule, // 👈 Importing ConfigModule here to make it available in the entire application
     TypeOrmModule.forRoot({
       type: 'postgres', // type of our database
       host: process.env.DB_HOST || 'localhost', // database host
@@ -26,6 +29,7 @@ import { UsersModule } from './users/users.module';
     }),
     AuthModule,
     UsersModule,
+    NotificationsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
